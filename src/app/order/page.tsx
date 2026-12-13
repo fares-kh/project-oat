@@ -710,13 +710,25 @@ export default function OrderPage() {
               <div className="bg-background rounded-2xl shadow-lg p-8">
                 <h2 className="text-2xl font-bold mb-4">Verify Your Postcode</h2>
                 <p className="mb-6">Please enter your postcode to confirm we deliver to your area.</p>
-                <p className="mb-6">Ordering 12 or more bowls for one delivery date? Give us an email at {' '}
-                    <a href="mailto:elliesoats@hotmail.com" className="text-brand-green hover:underline font-medium">
-                      elliesoats@hotmail.com
-                    </a>{' '} or Instagram message at {' '}
-                    <a href="https://instagram.com/ellies.oats" target="_blank" rel="noopener noreferrer" className="text-brand-green hover:underline font-medium">
-                      @ellies.oats
-                    </a> for our bulk-buy discount</p>
+                <p className="mb-6">
+                  Ordering in bulk for an event? Give us a message at {" "}
+                  <a
+                    href="https://instagram.com/ellies.oats"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-brand-green font-medium hover:underline"
+                  >
+                    @ellies.oats
+                  </a>{" "}
+                  or email us at {" "}
+                  <a
+                    href="mailto:elliesoats@hotmail.com"
+                    className="text-brand-green font-medium hover:underline"
+                  >
+                    elliesoats@hotmail.com
+                  </a>{" "}
+                  to see how we can help.
+                </p>
                 <p className="font-semibold mb-3">We deliver to most places in east Lancashire, Greater Manchester & east Cheshire. Check your postcode below.</p>
                 <p className="font-semibold mb-6">Deliveries in Lancashire usually arrive between 6am and 9am. Deliveries in Greater Manchester & east Cheshire usually arrive between 9am and 2pm.</p>
                 

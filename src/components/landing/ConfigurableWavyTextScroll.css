@@ -1,0 +1,8 @@
+.wavy-text-scroll-text {
+  fill: var(--brand-primary-oat-light);
+  font-family: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
