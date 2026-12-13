@@ -14,6 +14,8 @@ export type DeliveryConfig = {
     enabled: boolean;
     validPrefixes: string[];
     excludedPrefixes?: string[];
+    /** Full postcodes only (e.g. M26 4NN), matched after normalising spaces/case. */
+    excludedPostcodes?: string[];
     dateRestrictedPrefixes?: Record<string, DateRestrictionRule>;
   };
 };
@@ -98,6 +100,7 @@ export const deliveryConfig: DeliveryConfig = {
     // OL12/13/16 are included so the postcode is accepted any day;
     // dateRestrictedPrefixes only limits which delivery dates are offered.
     validPrefixes: [...LANCASHIRE_PREFIXES, ...CHESTER_PREFIXES, ...MANCHESTER_PREFIXES],
+    excludedPostcodes: ['M26 4NN'],
     excludedPrefixes: [
       'BB8',
       'BB18',
@@ -412,6 +415,12 @@ export function validatePostcode(postcode: string): {
 
   if (clean.length < 5 || clean.length > 7) {
     return { valid: false, error: 'Please enter a valid UK postcode.' };
+  }
+
+  const excludedPostcodes = deliveryConfig.postcodeValidation.excludedPostcodes || [];
+  const isPostcodeExcluded = excludedPostcodes.some((pc) => cleanPostcode(pc) === clean);
+  if (isPostcodeExcluded) {
+    return { valid: false, error: "Sorry, we don't deliver to this postcode." };
   }
 
   const excludedPrefixes = deliveryConfig.postcodeValidation.excludedPrefixes || [];
