@@ -19,9 +19,15 @@ const tileTitleSlotClass =
 const tileImageFrameClass =
   "relative z-0 flex h-[300px] w-full shrink-0 items-end justify-center";
 
+export type BestsellerShowcaseTilesTuple = readonly [
+  BestsellerShowcaseTile,
+  BestsellerShowcaseTile,
+  BestsellerShowcaseTile,
+];
+
 type ConfigurableProductShowcaseV2Props = {
   title?: string;
-  tiles: [BestsellerShowcaseTile, BestsellerShowcaseTile, BestsellerShowcaseTile];
+  tiles: BestsellerShowcaseTilesTuple;
   ctaLabel?: string;
   ctaHref?: string;
   className?: string;
