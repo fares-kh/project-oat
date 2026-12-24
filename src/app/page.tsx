@@ -1,87 +1,185 @@
-import Image from "next/image";
 import HeroVideoWrapper from "@/components/HeroVideo/HeroVideoWrapper";
-import MenuColumn from "@/components/MenuColumn";
+import ConfigurableMenu from "@/components/landing/ConfigurableMenu";
 import Header from "@/components/Header";
 import PromoBanner from "@/components/PromoBanner/PromoBanner";
 import Footer from "@/components/Footer";
-import SpecialCard from "@/components/SpecialCard/SpecialCard";
-import { products, oatBites, type NutritionInfo } from "@/data/products";
+import ConfigurableEmailInput from "@/components/landing/ConfigurableEmailInput";
+import ConfigurableHeading from "@/components/landing/ConfigurableHeading";
+import ConfigurableHeadingRow from "@/components/landing/ConfigurableHeadingRow";
+import ConfigurableProductShowcaseV2 from "@/components/landing/ConfigurableProductShowcaseV2";
+import ConfigurableTextAssetRow from "@/components/landing/ConfigurableTextAssetRow";
+import ConfigurableScrollableAssetRow from "@/components/landing/ConfigurableScrollableAssetRow";
+import ConfigurableTwoCircleCTA from "@/components/landing/ConfigurableTwoCircleCTA";
+import ConfigurableWavyTextScroll from "@/components/landing/ConfigurableWavyTextScroll";
+import { products, type NutritionInfo } from "@/data/products";
+import { filterProductsAvailableNow } from "@/lib/product-availability";
 
 export const dynamic = 'force-dynamic';
 
+/** Landing row copy, CTAs, and assets — edit here to change the homepage rows. */
+const homeLanding = {
+  headingRow: {
+    title:
+      "Wholesale. Event catering. Delivery to your door.",
+    buttonLabel: "About Ellie's Oats",
+  },
+  wavyTextScroll: {
+    phrases: [
+      "DELIVERIES EVERY MON & WED",
+      "FUEL YOUR FITNESS GOALS",
+      "STOCKED ALL OVER THE NORTH WEST",
+    ],
+  },
+  textAssetRow: {
+    title: "Subscribe to our Oat Bowl delivery service & leave Sunday meal prep in the past",
+    subtitle:
+      "Four Oat Bowls delivered to your door each week. £95 investment with free delivery. No contract, just pay for one month at a time. Enquire now!",
+    ctaLabel: "Download Brochure",
+    ctaHref: "/subscriptions-27.pdf",
+    subscriptionEmail: {
+      submitLabel: "Subscribe",
+      adminSource: "Homepage subscription row",
+    },
+  },
+  productShowcaseV2: {
+    title: "Shop Our Bestsellers",
+    tiles: [
+      {
+        title: "Raspberry & White Chocolate Cheesecake",
+        badgeText: "24g Protein",
+        badgeColour: "#6B2D3C",
+        imageSrc: "/exclusive-april.png",
+        imageAlt: "Raspberry & White Chocolate Cheesecake",
+        imageWidth: 541,
+        imageHeight: 461,
+      },
+      {
+        title: "Lemon & White Chocolate",
+        badgeText: "27g Protein",
+        badgeColour: "#CC5500",
+        imageSrc: "/monthly-special-june.png",
+        imageAlt: "Lemon & White Chocolate",
+        imageWidth: 432,
+        imageHeight: 577,
+      },
+      {
+        title: "Speckled Egg",
+        badgeText: "27g Protein",
+        badgeColour: "#3A2416",
+        imageSrc: "/exclusive-june.png",
+        imageAlt: "Speckled Egg",
+        imageWidth: 541,
+        imageHeight: 461,
+      },
+    ],
+  },
+  heading: {
+    title: "Events & Catering",
+    subtitle:
+      "Planning an event or need catering for your team? Click below to enquire about our catering, or give us a message on Instagram.",
+  },
+  twoCircleCTA: {
+    circleOne: {
+      backgroundAsset: "/about-me-2.jpg",
+      backgroundAlt: "Ellie's Oats at a popup",
+      ctaLabel: "Find where we're stocked",
+      ctaHref: "https://instagram.com/ellies.oats",
+    },
+    circleTwo: {
+      backgroundAsset: "/about-me-3.jpg",
+      backgroundAlt: "Ellie's Oats events and catering",
+      ctaLabel: "Interested in our event catering?",
+      ctaHref: "/#events-subscribe",
+    },
+  },
+  scrollableAssetRow: {
+    assets: [
+      { src: "/scrollable-asset-1.png", alt: "Ellie's Oats highlight 1" },
+      { src: "/scrollable-asset-2.png", alt: "Ellie's Oats highlight 2" },
+      { src: "/scrollable-asset-3.png", alt: "Ellie's Oats highlight 3" },
+      { src: "/scrollable-asset-4.png", alt: "Ellie's Oats highlight 4" },
+    ],
+  },
+  emailInput: {
+    title: "Interested in our events packages?",
+    subtitle:
+      "Enter your email to receive more information about our catering services for events, corporate gatherings, and special occasions.",
+    submitLabel: "Enquire Now",
+    adminSource: "Homepage events signup (coral block)",
+  },
+} as const;
+
+const homeMenuMatchaItems = [
+  { name: "Classic Ceremonial (vg)", description: "" },
+  { name: "Vanilla (vg)", description: "" },
+  { name: "Strawberry (vg)", description: "" },
+  {
+    name: "Banana Cream (vg)",
+    description: "Banana matcha, banana cold foam",
+  },
+  {
+    name: "Cotton Cloud",
+    description: "White chocolate matcha, raspberry cold foam",
+  },
+  {
+    name: "Vanilla Protein",
+    description: "Vegan protein shake with a serving of matcha",
+  },
+] as const;
+
+const homeMenuOatBowlsItems = filterProductsAvailableNow(products).map(
+  (product) => {
+  const p = product as {
+    name: string;
+    description: string;
+    nutrition?: NutritionInfo;
+    nutritionVariants?: { nutrition: NutritionInfo }[];
+  };
+  return {
+    name: p.name,
+    description: p.description,
+    nutrition: p.nutrition ?? p.nutritionVariants?.[0]?.nutrition,
+  };
+  },
+);
+
 export default function Home() {
   return (
-    <div className="min-h-screen font-sans">
+    <div className="min-h-screen overflow-x-clip bg-brand-off-white font-sans">
       <Header />
+      
       <PromoBanner />
-      <section className="w-full py-0 relative min-h-[400px] md:min-h-[600px] flex items-center justify-center overflow-hidden">
+      <section
+        id="hero"
+        className="relative w-full min-h-[max(1200px,100svh)] overflow-hidden"
+      >
         <HeroVideoWrapper />
       </section>
-
-  <section className="py-24 relative bg-background overflow-hidden">
-        <div className="container mx-auto px-6">
-            <h2 className="mb-12">
-              Monthly Specials
-            </h2>
-          <div className="flex flex-col md:flex-row gap-4 justify-center specials-grid md:flex-nowrap md:overflow-x-auto" style={{ minWidth: '0' }}>
-            {products
-              .filter(product => product.monthlySpecial)
-              .map(product => (
-                <SpecialCard
-                  key={product.id}
-                  title={product.name}
-                  imageSrc={product.image}
-                  imageAlt={product.name}
-                />
-              ))
-            }
-            <SpecialCard
-              title="Carrot Cake Matcha Latte"
-              imageSrc="/monthly-special-matcha.png"
-              imageAlt="Carrot Cake Matcha Latte"
-            />
-          </div>
-        </div>
-      </section>
-            {/* Full-width hero2 image between specials and menu */}
-      <div className="w-full">
-        <img src="/hero2.jpg" alt="Oat & Matcha" className="w-full object-cover" style={{ maxHeight: '420px', width: '100%' }} />
+      <ConfigurableHeadingRow {...homeLanding.headingRow} />
+      <ConfigurableWavyTextScroll phrases={homeLanding.wavyTextScroll.phrases} />
+      <ConfigurableTextAssetRow {...homeLanding.textAssetRow} />
+      <ConfigurableProductShowcaseV2 {...homeLanding.productShowcaseV2} />
+      <div id="catering" className="w-full bg-brand-primary-oat-light">
+        <ConfigurableHeading {...homeLanding.heading} />
+        <ConfigurableTwoCircleCTA {...homeLanding.twoCircleCTA} />
       </div>
-
-      <section className="py-24 menu-section" id="menu">
-        <div className="container mx-auto px-6">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 section-title tracking-tighter font-brand-tight">
-            Menu & Nutrition
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 menu-grid">
-            <MenuColumn
-              title="OAT BOWLS"
-              items={[...products, oatBites].map(product => {
-                const p = product as { nutrition?: NutritionInfo; nutritionVariants?: { nutrition: NutritionInfo }[] };
-                const nutrition = p.nutrition ?? p.nutritionVariants?.[0]?.nutrition;
-                return {
-                  title: product.name,
-                  description: product.description,
-                  image: product.image,
-                  nutrition,
-                };
-              })}
-            />
-            <MenuColumn
-              title="MATCHA MENU"
-              items={[
-                { title: "Carrot Cake Matcha Latte", description: "Cream cheese frosting, carrot cake base and cream cheese cold foam. Topped with ceremonial matcha." },
-                { title: "Classic Ceremonial (vg)", description: "" },
-                { title: "Vanilla (vg)", description: "" },
-                { title: "Strawberry (vg)", description: "" },
-                { title: "Banana Cream (vg)", description: "Banana matcha, banana cold foam" },
-                { title: "Cotton Cloud", description: "White chocolate matcha, raspberry cold foam" },
-                { title: "Vanilla Protein", description: "Vegan protein shake with a serving of matcha" },
-              ]}
-            />
-          </div>
-        </div>
-      </section>
+      <ConfigurableScrollableAssetRow
+        assets={[...homeLanding.scrollableAssetRow.assets]}
+      />
+      <ConfigurableMenu
+        title="Our Menu"
+        matcha={{
+          items: [...homeMenuMatchaItems],
+          assetSrc: "/monthly-special-matcha.png",
+          assetAlt: "Matcha latte",
+        }}
+        oatBowls={{
+          items: homeMenuOatBowlsItems,
+          assetSrc: "/monthly-special-may.png",
+          assetAlt: "Oat bowl",
+        }}
+      />
+      <ConfigurableEmailInput {...homeLanding.emailInput} />
       <Footer />
     </div>
   );

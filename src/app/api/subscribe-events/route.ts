@@ -10,7 +10,11 @@ const pdfBuffer = fs.readFileSync(filePath)
 
 export async function POST(request: NextRequest) {
   try {
-    const { email } = await request.json();
+    const { email, source } = await request.json();
+    const signupSource =
+      typeof source === 'string' && source.trim().length > 0
+        ? source.trim()
+        : 'Website events signup';
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(
@@ -88,7 +92,7 @@ export async function POST(request: NextRequest) {
                 </tr>
                 <tr>
                   <td style="padding: 8px 0;"><strong>Source:</strong></td>
-                  <td style="padding: 8px 0;">About Page Form</td>
+                  <td style="padding: 8px 0;">${signupSource}</td>
                 </tr>
               </table>
             </div>

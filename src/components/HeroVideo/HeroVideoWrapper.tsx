@@ -1,5 +1,7 @@
 "use client";
+
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import "./styles.css";
 
 const HeroVideo = dynamic(() => import("./HeroVideo"), { ssr: false });
@@ -9,12 +11,15 @@ export default function HeroVideoWrapper() {
     <>
       <HeroVideo />
       <div className="hero-overlay" />
-      {/* Hero Content */}
       <div className="hero-content">
-        <h1 className="text-text-white">
-          The UK's only b.y.o oat bowl & iced matcha
-        </h1>
-        <a href="/order" className="bg-brand-green text-text-white px-8 py-3 rounded-full font-semibold text-lg shadow hover:bg-brand-green-hover transition">Create Your Bowl</a>
+        <Image
+          src="/logos/secondary-brandmark-oat-light.png"
+          alt="Ellie's Oats"
+          width={353}
+          height={228}
+          className="h-auto w-[min(353px,85vw)]"
+          priority
+        />
       </div>
     </>
   );

@@ -15,7 +15,7 @@ export default function HeroVideo() {
     <video
       ref={videoRef}
       className="absolute inset-0 w-full h-full object-cover z-0 hero-video"
-      src="/hero_video.mp4"
+      src="/hero-video.mp4"
       autoPlay
       loop
       muted

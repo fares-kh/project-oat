@@ -5,6 +5,9 @@
   --foreground: #171717;
   
   /* Brand Colors */
+  --brand-primary-brown: #3A2416;
+  --brand-primary-oat-light: #DFD6CC;
+  --brand-off-white: #F1EDE9;
   --brand-green: #9e9b65;
   --brand-green-hover: #7c7a4e;
   --brand-beige: #e7e1c9;
@@ -16,23 +19,34 @@
   --brand-border-light: #bbb;
 
   --brand-error: #FF0000;
+  --brand-secondary-coral: #E6735A;
+
+  --site-header-height: 5.5rem;
   
   /* Text Colors */
   --text-dark: #2D2D2D;
   --text-black: #000;
   --text-white: #fff;
-  
-  /* Typography */
-  --font-brand: 'Futura', sans-serif;
+}
+
+@media (max-width: 767px) {
+  :root {
+    /* Taller fixed header when mobile nav links wrap below logo */
+    --site-header-height: 8.75rem;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-asap), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   
   /* Brand Colors for Tailwind */
+  --color-brand-primary-brown: var(--brand-primary-brown);
+  --color-brand-primary-oat-light: var(--brand-primary-oat-light);
+  --color-brand-off-white: var(--brand-off-white);
   --color-brand-green: var(--brand-green);
   --color-brand-green-hover: var(--brand-green-hover);
   --color-brand-beige: var(--brand-beige);
@@ -43,6 +57,7 @@
   --color-brand-border-light: var(--brand-border-light);
   --color-brand-grey: var(--brand-grey);
   --color-brand-error: var(--brand-error);
+  --color-brand-secondary-coral: var(--brand-secondary-coral);
   
   /* Text Colors for Tailwind */
   --color-text-dark: var(--text-dark);
@@ -50,33 +65,112 @@
   --color-text-white: var(--text-white);
 }
 
-body, h1, h2, h3, h4, h5, h6 {
-  /* background: var(--background); */
-  /* color: var(--foreground); */
-  font-family: var(--font-brand);
-  letter-spacing: -0.08em;
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+#menu,
+#catering,
+#events-subscribe {
+  scroll-margin-top: var(--site-header-height);
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--brand-off-white);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-instrument-serif), ui-serif, Georgia, serif;
 }
 
 h1 {
-  @apply text-4xl md:text-5xl font-extrabold text-center;
+  @apply text-4xl md:text-5xl font-normal text-center;
   line-height: 1.2;
-  letter-spacing: -0.08em;
 }
 
 h2 {
-  @apply text-3xl md:text-4xl font-extrabold text-center;
+  @apply text-3xl md:text-4xl font-normal text-center;
   line-height: 1.2;
-  letter-spacing: -0.08em;
 }
 
+.heading-2 {
+  font-family: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Legacy utilities — same roles as font-sans / font-serif */
 .font-brand {
-  @apply font-sans;
-  font-family: var(--font-brand);
-  letter-spacing: -0.08em;
+  font-family: var(--font-sans);
 }
 
 .font-brand-tight {
-  @apply font-sans tracking-tighter;
-  font-family: var(--font-brand);
-  letter-spacing: -0.08em;
+  @apply tracking-tight;
+  font-family: var(--font-sans);
+}
+
+.font-heading {
+  font-family: var(--font-instrument-serif), ui-serif, Georgia, serif;
+}
+
+/* Drop-shadow follows PNG alpha (product silhouette), not the layout box — unlike box-shadow */
+img.product-special-asset-shadow {
+  filter: drop-shadow(0 18px 28px rgb(58 36 22 / 0.35));
+}
+
+@keyframes header-chrome-in {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-header-chrome {
+  animation: header-chrome-in 280ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-header-chrome {
+    animation: none;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter {
+    animation: none;
+  }
+
+  #mobile-main-menu,
+  #mobile-main-menu nav {
+    transition: none !important;
+  }
+
+  #menu .menu-panel-transition {
+    transition: none !important;
+  }
 }

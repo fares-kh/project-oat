@@ -1,16 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import ScrollCoordinator from "@/components/ScrollCoordinator";
+import { asap, geistMono, instrumentSerif } from "@/lib/fonts";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Ellie's Oats Ltd",
@@ -23,10 +14,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html
+      lang="en"
+      className={`${asap.variable} ${instrumentSerif.variable} ${geistMono.variable}`}
+    >
+      <body className="antialiased font-sans">
+        <ScrollCoordinator />
         {children}
       </body>
     </html>
