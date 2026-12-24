@@ -120,14 +120,14 @@ export default function ConfigurableMenu({
 
       <div className="mb-14 flex flex-wrap items-center justify-center gap-2 md:gap-8">
         <MenuToggleButton
-          label="Matcha"
-          isActive={activeTab === "matcha"}
-          onSelect={() => selectTab("matcha")}
-        />
-        <MenuToggleButton
           label="Oat Bowls"
           isActive={activeTab === "oatBowls"}
           onSelect={() => selectTab("oatBowls")}
+        />
+        <MenuToggleButton
+          label="Matcha"
+          isActive={activeTab === "matcha"}
+          onSelect={() => selectTab("matcha")}
         />
       </div>
 

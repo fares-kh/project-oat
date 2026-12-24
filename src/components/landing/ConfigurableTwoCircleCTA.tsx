@@ -94,7 +94,7 @@ export default function ConfigurableTwoCircleCTA({
 }: ConfigurableTwoCircleCTAProps) {
   return (
     <section
-      className={`w-full px-6 py-16 ${className ?? ""}`.trim()}
+      className={`w-full px-6 py-8 ${className ?? ""}`.trim()}
     >
       <div className="mx-auto flex w-full flex-col items-center justify-center gap-8 sm:flex-row">
         <CircleCTA {...circleOne} />

@@ -28,8 +28,15 @@ export default function Button({
   const combined = `cursor-pointer ${buttonVariantClassName[variant]} ${className}`.trim();
 
   if (href) {
+    const opensPdf = href.toLowerCase().endsWith(".pdf");
+
     return (
-      <Link href={href} className={combined}>
+      <Link
+        href={href}
+        className={combined}
+        target={opensPdf ? "_blank" : undefined}
+        rel={opensPdf ? "noopener noreferrer" : undefined}
+      >
         {children}
       </Link>
     );

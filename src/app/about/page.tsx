@@ -8,6 +8,7 @@ const eventsEmailInput = {
   subtitle:
     "Enter your email to receive more information about our catering services for events, corporate gatherings, and special occasions.",
   submitLabel: "Subscribe",
+  adminSource: "About page events signup",
 } as const;
 
 export default function AboutPage() {

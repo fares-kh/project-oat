@@ -6,13 +6,13 @@ import Footer from "@/components/Footer";
 import ConfigurableEmailInput from "@/components/landing/ConfigurableEmailInput";
 import ConfigurableHeading from "@/components/landing/ConfigurableHeading";
 import ConfigurableHeadingRow from "@/components/landing/ConfigurableHeadingRow";
-import ConfigurableProductShowcase from "@/components/landing/ConfigurableProductShowcase";
+import ConfigurableProductShowcaseV2 from "@/components/landing/ConfigurableProductShowcaseV2";
 import ConfigurableTextAssetRow from "@/components/landing/ConfigurableTextAssetRow";
 import ConfigurableScrollableAssetRow from "@/components/landing/ConfigurableScrollableAssetRow";
 import ConfigurableTwoCircleCTA from "@/components/landing/ConfigurableTwoCircleCTA";
 import ConfigurableWavyTextScroll from "@/components/landing/ConfigurableWavyTextScroll";
-import SpecialCard from "@/components/SpecialCard/SpecialCard";
-import { products, oatBites, type NutritionInfo } from "@/data/products";
+import { products, type NutritionInfo } from "@/data/products";
+import { filterProductsAvailableNow } from "@/lib/product-availability";
 
 export const dynamic = 'force-dynamic';
 
@@ -20,56 +20,75 @@ export const dynamic = 'force-dynamic';
 const homeLanding = {
   headingRow: {
     title:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed a ex quis sapien bibendum tincidunt.",
+      "Wholesale. Event catering. Delivery to your door.",
     buttonLabel: "About Ellie's Oats",
   },
   wavyTextScroll: {
     phrases: [
-      "DELIVERIES EVERY WED & MON",
+      "DELIVERIES EVERY MON & WED",
       "FUEL YOUR FITNESS GOALS",
-      "MONTHLY SPECIALS",
-      "NATURAL INGREDIENTS",
+      "STOCKED ALL OVER THE NORTH WEST",
     ],
   },
   textAssetRow: {
-    title: "Lorem ipsum",
+    title: "Subscribe to our Oat Bowl delivery service & leave Sunday meal prep in the past",
     subtitle:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    ctaLabel: "Order Now",
-    ctaHref: "/order",
-    imageSrc: "/sticky-mango.png",
-    imageAlt: "Oat bowl",
-  },
-  productShowcase: {
-    subtitle: "Our November",
-    title: "Monthly Specials",
-    ctaLabel: "Order now",
-    ctaHref: "/order",
-    productSpecial: {
-      productOneText: "Hazelnut Chocolate",
-      productOneAsset: "/monthly-special-november.png",
-      productOneTextColour: "#6B2D3C",
-      productTwoText: "Carrot Cake",
-      productTwoAsset: "/monthly-special-matcha.png",
-      productTwoTextColour: "#CC5500",
+      "Four Oat Bowls delivered to your door each week. £95 investment with free delivery. No contract, just pay for one month at a time. Enquire now!",
+    ctaLabel: "Download Brochure",
+    ctaHref: "/subscriptions-27.pdf",
+    subscriptionEmail: {
+      submitLabel: "Subscribe",
+      adminSource: "Homepage subscription row",
     },
+  },
+  productShowcaseV2: {
+    title: "Shop Our Bestsellers",
+    tiles: [
+      {
+        title: "Raspberry & White Chocolate Cheesecake",
+        badgeText: "24g Protein",
+        badgeColour: "#6B2D3C",
+        imageSrc: "/exclusive-april.png",
+        imageAlt: "Raspberry & White Chocolate Cheesecake",
+        imageWidth: 541,
+        imageHeight: 461,
+      },
+      {
+        title: "Lemon & White Chocolate",
+        badgeText: "27g Protein",
+        badgeColour: "#CC5500",
+        imageSrc: "/monthly-special-june.png",
+        imageAlt: "Lemon & White Chocolate",
+        imageWidth: 432,
+        imageHeight: 577,
+      },
+      {
+        title: "Speckled Egg",
+        badgeText: "27g Protein",
+        badgeColour: "#3A2416",
+        imageSrc: "/exclusive-june.png",
+        imageAlt: "Speckled Egg",
+        imageWidth: 541,
+        imageHeight: 461,
+      },
+    ],
   },
   heading: {
     title: "Events & Catering",
     subtitle:
-      "Planning an event or need catering for your team? Give us an Instagram message or email us to see how we can help.",
+      "Planning an event or need catering for your team? Click below to enquire about our catering, or give us a message on Instagram.",
   },
   twoCircleCTA: {
     circleOne: {
       backgroundAsset: "/about-me-2.jpg",
       backgroundAlt: "Ellie's Oats at a popup",
-      ctaLabel: "Upcoming Popups",
+      ctaLabel: "Find where we're stocked",
       ctaHref: "https://instagram.com/ellies.oats",
     },
     circleTwo: {
       backgroundAsset: "/about-me-3.jpg",
       backgroundAlt: "Ellie's Oats events and catering",
-      ctaLabel: "Subscribe to Events",
+      ctaLabel: "Interested in our event catering?",
       ctaHref: "/#events-subscribe",
     },
   },
@@ -85,16 +104,12 @@ const homeLanding = {
     title: "Interested in our events packages?",
     subtitle:
       "Enter your email to receive more information about our catering services for events, corporate gatherings, and special occasions.",
-    submitLabel: "Subscribe",
+    submitLabel: "Enquire Now",
+    adminSource: "Homepage events signup (coral block)",
   },
 } as const;
 
 const homeMenuMatchaItems = [
-  {
-    name: "Carrot Cake Matcha Latte",
-    description:
-      "Cream cheese frosting, carrot cake base and cream cheese cold foam. Topped with ceremonial matcha.",
-  },
   { name: "Classic Ceremonial (vg)", description: "" },
   { name: "Vanilla (vg)", description: "" },
   { name: "Strawberry (vg)", description: "" },
@@ -112,7 +127,8 @@ const homeMenuMatchaItems = [
   },
 ] as const;
 
-const homeMenuOatBowlsItems = [...products, oatBites].map((product) => {
+const homeMenuOatBowlsItems = filterProductsAvailableNow(products).map(
+  (product) => {
   const p = product as {
     name: string;
     description: string;
@@ -124,7 +140,8 @@ const homeMenuOatBowlsItems = [...products, oatBites].map((product) => {
     description: p.description,
     nutrition: p.nutrition ?? p.nutritionVariants?.[0]?.nutrition,
   };
-});
+  },
+);
 
 export default function Home() {
   return (
@@ -141,7 +158,7 @@ export default function Home() {
       <ConfigurableHeadingRow {...homeLanding.headingRow} />
       <ConfigurableWavyTextScroll phrases={homeLanding.wavyTextScroll.phrases} />
       <ConfigurableTextAssetRow {...homeLanding.textAssetRow} />
-      <ConfigurableProductShowcase {...homeLanding.productShowcase} />
+      <ConfigurableProductShowcaseV2 {...homeLanding.productShowcaseV2} />
       <div id="catering" className="w-full bg-brand-primary-oat-light">
         <ConfigurableHeading {...homeLanding.heading} />
         <ConfigurableTwoCircleCTA {...homeLanding.twoCircleCTA} />
